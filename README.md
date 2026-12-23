@@ -42,7 +42,7 @@ Note: member 1 must exist in the admin, because the React page uses `MEMBER_ID =
 
 ## 2. Video
 
-<paste your video link here>
+https://www.loom.com/share/71bc7e3cec4d4d0d9395c55c45636268
 
 ## 3. AI prompts I used
 
