@@ -16,7 +16,11 @@ def borrow_book(request):
     if request.method != "POST":
         return JsonResponse({"message": "POST only"}, status=405)
 
-    data = json.loads(request.body)
+    try:
+        data = json.loads(request.body)
+    except json.JSONDecodeError:
+        return JsonResponse({"message": "Invalid JSON"}, status=400)
+
     member = Member.objects.filter(id=data.get("member_id")).first()
     book = Book.objects.filter(id=data.get("book_id")).first()
 
