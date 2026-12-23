@@ -42,21 +42,30 @@ function App() {
       .catch(() => setMessage("Could not borrow the book."));
   };
 
-  if (loading) return <p>Loading books...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) return <p className="status-text">Loading books...</p>;
+  if (error) return <p className="status-text">{error}</p>;
 
   return (
-    <div>
+    <div className="app">
       <h1>Ouidah Reads</h1>
-      {message && <p>{message}</p>}
+      <p className="subtitle">Pick a book and borrow it.</p>
+      {message && <p className="message">{message}</p>}
       {books.map((b) => (
-        <div key={b.id}>
-          <h2>{b.title}</h2>
-          <p>{b.author}</p>
-          <p>{b.available ? "Available" : "On loan"}</p>
-          {b.available && (
-            <button onClick={() => borrowBook(b.id)}>Borrow</button>
-          )}
+        <div className="book" key={b.id}>
+          <div>
+            <h2>{b.title}</h2>
+            <p>{b.author}</p>
+          </div>
+          <div className="book-actions">
+            <span className={b.available ? "badge available" : "badge on-loan"}>
+              {b.available ? "Available" : "On loan"}
+            </span>
+            {b.available && (
+              <button className="borrow-btn" onClick={() => borrowBook(b.id)}>
+                Borrow
+              </button>
+            )}
+          </div>
         </div>
       ))}
     </div>
